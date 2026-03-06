@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="glass">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Weather-Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" />
+    
+    <!-- Leaflet CSS for Radar Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body>
+
+    <!-- Dynamic Animated Background Layer -->
+    <div class="bg-layer active" id="app-bg">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <!-- Weather Animations Canvas (Rain/Snow) -->
+    <div id="weather-animations-container">
+        <canvas id="weather-canvas"></canvas>
+    </div>
+    
+    <!-- Leaves Animation Container -->
+    <div id="leaves-container"></div>
+
+    <!-- Settings Modal -->
+    <div class="settings-overlay display-none" id="settings-modal">
+        <div class="settings-card">
+            <div class="settings-header">
+                <h3>Dashboard Settings</h3>
+                <button class="close-settings" id="close-settings-btn"><span class="material-symbols-rounded">close</span></button>
+            </div>
+            <div class="settings-body">
+                <p>Glassmorphism Theme</p>
+                <div class="theme-options">
+                    <button class="theme-btn active" data-value="glass">Classic Glass</button>
+                    <button class="theme-btn" data-value="dark">Obsidian Dark</button>
+                    <button class="theme-btn" data-value="light">Frosted Frost</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <main class="dashboard-container">
+
+        <!-- Left Panel: Search & Current Weather -->
+        <aside class="sidebar">
+            
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <span class="material-symbols-rounded search-icon">search</span>
+                    <input type="text" class="city-input" placeholder="Search for cities..." autocomplete="off">
+                    <button class="location-btn" title="Use Current Location" aria-label="Use GPS">
+                        <span class="material-symbols-rounded">my_location</span>
+                    </button>
+                </div>
+                <!-- Autocomplete Dropdown -->
+                <ul class="suggestions-list" id="suggestions-container"></ul>
+                
+                <!-- Saved Favorites List -->
+                <div class="favorites-container" id="favorites-list"></div>
+
+                <!-- Recent Searches -->
+                <div class="recent-searches" id="recent-searches">
+                    <p class="recent-label"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle;">history</span> Recent</p>
+                    <div class="recent-pills" id="recent-pills"></div>
+                </div>
+            </div>
+
+            <div class="current-weather-section">
+                <!-- Initial State -->
+                <div class="start-msg message-area active">
+                    <img src="assets/message/search-city.png" alt="Search">
+                    <p>Search a city or use your location to see the weather.</p>
+                </div>
+
+                <!-- Error State -->
+                <div class="error-msg message-area">
+                    <img src="assets/message/not-found.png" alt="Not Found">
+                    <p>Location not found. Try another city.</p>
+                </div>
+
+                <!-- Weather Data -->
+                <div class="weather-info display-none">
+                    <p class="greeting" id="greeting-text"></p>
+                    <div class="weather-main">
+                        <img src="assets/weather/clear.svg" alt="Weather" class="weather-icon main-icon">
+                        <div class="temp-wrapper">
+                            <h1 class="temp-txt">--</h1>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <h3 class="condition-txt">--</h3>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="location-info">
+                        <div class="loc-header">
+                            <button class="favorite-btn" id="save-fav-btn" title="Save to Favorites">
+                                <span class="material-symbols-rounded" id="fav-icon">star_border</span>
+                            </button>
+                            <h2 class="country-txt">--</h2>
+                        </div>
+                        <p class="current-date">--</p>
+                        <p class="live-clock" id="live-clock"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle;margin-right:4px;">schedule</span><span id="clock-time">--:--:-- AM</span></p>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <!-- Highlight Metrics 3x2 Grid -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="material-symbols-rounded" style="color:#00e0ff;">water_drop</span>
+                            <div>
+                                <h4 class="humidity-txt">--%</h4>
+                                <p>Humidity</p>
+                            </div>
+                        </div>
+                        <div class="metric-card" title="Wind Speed & Direction">
+                            <div class="wind-compass" id="wind-compass">
+                                <span class="compass-arrow" id="compass-arrow">↑</span>
+                            </div>
+                            <div>
+                                <h4 class="wind-txt">-- km/h</h4>
+                                <p>Wind <span class="wind-dir-label" id="wind-dir-label"></span></p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <span class="material-symbols-rounded" style="color:#ff5e5e;">thermostat</span>
+                            <div>
+                                <h4 class="feels-like-txt">--°C</h4>
+                                <p>Feels Like</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <span class="material-symbols-rounded" style="color:#b2bec3;">compress</span>
+                            <div>
+                                <h4 class="pressure-txt">-- hPa</h4>
+                                <p>Pressure</p>
+                            </div>
+                        </div>
+                        <div class="metric-card" title="Air Quality Index">
+                            <span class="material-symbols-rounded" style="color:#a8e6cf;" id="aqi-icon">airware</span>
+                            <div>
+                                <h4 class="aqi-txt">--</h4>
+                                <p>Air Quality</p>
+                            </div>
+                        </div>
+                        <div class="metric-card" title="UV Index">
+                            <span class="material-symbols-rounded" style="color:#ffd32a;">light_mode</span>
+                            <div>
+                                <h4 class="uv-txt">--</h4>
+                                <p>UV Index</p>
+                            </div>
+                        </div>
+                        <div class="metric-card" title="Visibility Distance">
+                            <span class="material-symbols-rounded" style="color:#74b9ff;">visibility</span>
+                            <div>
+                                <h4 class="visibility-txt">-- km</h4>
+                                <p>Visibility</p>
+                            </div>
+                        </div>
+                        <div class="metric-card" title="Dew Point">
+                            <span class="material-symbols-rounded" style="color:#81ecec;">dew_point</span>
+                            <div>
+                                <h4 class="dewpoint-txt">--°C</h4>
+                                <p>Dew Point</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Smart Assistant Suggestion -->
+                    <div class="smart-assistant-card mt-15">
+                        <div class="assistant-header">
+                            <span class="material-symbols-rounded" style="color:#e056fd;">smart_toy</span>
+                            <h4>AI Assistant</h4>
+                        </div>
+                        <p id="ai-suggestion-txt" class="typing-text">Analyzing the weather to give you recommendations...</p>
+                    </div>
+
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Panel: Forecasts & Advanced Tools -->
+        <section class="main-content">
+            <!-- Loading Overlay within Right Panel -->
+            <div class="loading-overlay" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing atmosphere & radar...</p>
+            </div>
+
+            <!-- Content Area (Hidden initially) -->
+            <div class="forecast-content display-none">
+                
+                <!-- Header -->
+                <div class="top-nav">
+                    <h2>Advanced Forecast</h2>
+                    <div class="header-actions">
+                        <div class="unit-toggle">
+                            <button id="unit-c" class="active">°C</button>
+                            <button id="unit-f">°F</button>
+                        </div>
+                        <button class="settings-btn" id="share-weather-btn" title="Share Weather">
+                            <span class="material-symbols-rounded">share</span>
+                        </button>
+                        <button class="settings-btn" id="open-settings-btn" title="Theme Settings">
+                            <span class="material-symbols-rounded">settings</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scrollable View for Right Panel -->
+                <div class="scrollable-advanced-view">
+                    
+                    <!-- Sun Arc & Moon Phase Section -->
+                    <div class="astro-section mb-20">
+                        <div class="sun-arc-container module-card flex-1">
+                            <h3 class="section-title">Sunrise & Sunset</h3>
+                            <p class="astro-countdown" id="sun-countdown"></p>
+                            <div class="sun-stats">
+                                <div class="sun-time">
+                                    <span class="material-symbols-rounded" style="color:#ffd32a;">wb_twilight</span>
+                                    <div>
+                                        <p>Sunrise</p>
+                                        <h4 id="sunrise-time">--:-- AM</h4>
+                                    </div>
+                                </div>
+                                <div class="sun-time">
+                                    <span class="material-symbols-rounded" style="color:#ff7e67;">wb_twilight</span>
+                                    <div>
+                                        <p>Sunset</p>
+                                        <h4 id="sunset-time">--:-- PM</h4>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="arc-wrapper">
+                                <div class="arc-path"></div>
+                                <div class="sun-dot" id="sun-position" style="--rotation: 0deg;">
+                                    <span class="material-symbols-rounded">light_mode</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Moon Phase -->
+                        <div class="moon-phase-container module-card flex-1" style="min-width: 150px; display:flex; flex-direction:column; justify-content:space-between;">
+                            <h3 class="section-title">Moon Phase</h3>
+                            <div class="moon-display" style="display:flex; align-items:center;">
+                                <span class="moon-emoji" id="moon-phase-icon" style="font-size:35px; margin-right:15px;">🌕</span>
+                                <div class="moon-details">
+                                    <h4 id="moon-phase-name" style="margin-bottom:2px;">Full Moon</h4>
+                                    <p id="moon-illumination" style="color:var(--text-muted); font-size:13px;">100% Illumination</p>
+                                </div>
+                            </div>
+                            <div class="moon-extras" style="margin-top: 15px; border-top: 1px solid var(--glass-border); padding-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <div>
+                                    <p style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Next Full Moon</p>
+                                    <h4 id="next-full-moon" style="font-size: 13px; margin-top: 2px;">--</h4>
+                                </div>
+                                <div>
+                                    <p style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Moonrise</p>
+                                    <h4 id="moonrise-time" style="font-size: 13px; margin-top: 2px;">--</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hourly Forecast -->
+                    <div class="hourly-section mb-20">
+                        <h3 class="section-title">Today's Hourly</h3>
+                        <div class="hourly-slider" id="hourly-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Daily Forecast Grid -->
+                    <div class="daily-section mb-20">
+                        <h3 class="section-title">7-Day Forecast</h3>
+                        <div class="daily-grid" id="daily-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Complex Modules: Radar Map & Historical Chart -->
+                    <div class="complex-modules-section">
+                        <!-- Chart.js Graph -->
+                        <div class="historical-graph module-card flex-1">
+                            <h3 class="section-title">Today vs Yesterday</h3>
+                            <div class="chart-container">
+                                <canvas id="tempChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Leaflet.js Radar Map -->
+                        <div class="radar-map module-card flex-1">
+                            <div class="map-header">
+                                <h3 class="section-title">Live Weather Radar</h3>
+                                <div class="map-layer-toggles" id="map-layer-toggles">
+                                    <button class="layer-btn active" data-layer="none" title="Base Map">🗺️</button>
+                                    <button class="layer-btn" data-layer="temperature" title="Temperature">🌡️</button>
+                                    <button class="layer-btn" data-layer="terrain" title="Terrain">🏔️</button>
+                                </div>
+                            </div>
+                            <div id="map-container" class="map-box"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Default placeholder for right panel -->
+            <div class="forecast-placeholder active">
+                <span class="material-symbols-rounded">cloud_sync</span>
+                <p>Search a location to activate dashboard.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
