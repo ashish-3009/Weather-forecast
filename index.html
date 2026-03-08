@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Weather-Dashboard</title>
+    <title>Weather Dashboard — Real-Time Forecast & Analytics</title>
+    <meta name="description" content="Advanced Weather Dashboard with real-time forecasts, city comparison, interactive timeline, smart weather insights, and beautiful glassmorphism UI.">
     <link rel="stylesheet" href="style.css">
     
     <!-- Google Fonts & Material Symbols -->
@@ -53,6 +54,57 @@
         </div>
     </div>
 
+    <!-- City Comparison Modal -->
+    <div class="comparison-overlay display-none" id="comparison-modal">
+        <div class="comparison-card">
+            <div class="comparison-header">
+                <h3><span class="material-symbols-rounded" style="color:var(--accent);vertical-align:middle;margin-right:8px;">compare_arrows</span>City Comparison</h3>
+                <button class="close-settings" id="close-comparison-btn"><span class="material-symbols-rounded">close</span></button>
+            </div>
+            <div class="comparison-body">
+                <div class="comparison-inputs">
+                    <div class="comparison-input-group">
+                        <label>City A</label>
+                        <div class="comparison-search-wrap">
+                            <input type="text" class="comparison-city-input" id="compare-city-a" placeholder="e.g. Nagpur" autocomplete="off">
+                            <ul class="comparison-suggestions" id="compare-suggestions-a"></ul>
+                        </div>
+                    </div>
+                    <span class="material-symbols-rounded comparison-vs-icon">compare_arrows</span>
+                    <div class="comparison-input-group">
+                        <label>City B</label>
+                        <div class="comparison-search-wrap">
+                            <input type="text" class="comparison-city-input" id="compare-city-b" placeholder="e.g. London" autocomplete="off">
+                            <ul class="comparison-suggestions" id="compare-suggestions-b"></ul>
+                        </div>
+                    </div>
+                </div>
+                <button class="comparison-go-btn" id="compare-go-btn">
+                    <span class="material-symbols-rounded">analytics</span> Compare Weather
+                </button>
+                <!-- Comparison Loading Skeleton -->
+                <div class="comparison-skeleton display-none" id="comparison-skeleton">
+                    <div class="skeleton-row"><div class="skeleton-block w-full"></div></div>
+                    <div class="skeleton-row"><div class="skeleton-block w-half"></div><div class="skeleton-block w-half"></div></div>
+                    <div class="skeleton-row"><div class="skeleton-block w-full h-lg"></div></div>
+                </div>
+                <!-- Comparison Results -->
+                <div class="comparison-results display-none" id="comparison-results">
+                    <div class="comparison-cities-header" id="comparison-cities-header"></div>
+                    <div class="comparison-table-wrap">
+                        <table class="comparison-table" id="comparison-table">
+                            <thead><tr><th>Metric</th><th id="compare-header-a">City A</th><th id="compare-header-b">City B</th></tr></thead>
+                            <tbody id="comparison-tbody"></tbody>
+                        </table>
+                    </div>
+                    <div class="comparison-chart-container">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Main App Container -->
     <main class="dashboard-container">
 
@@ -88,9 +140,30 @@
                 </div>
 
                 <!-- Error State -->
-                <div class="error-msg message-area">
+                <div class="error-msg message-area" id="error-msg-area">
                     <img src="assets/message/not-found.png" alt="Not Found">
-                    <p>Location not found. Try another city.</p>
+                    <p id="error-msg-text">Location not found. Try another city.</p>
+                    <button class="error-retry-btn" id="error-retry-btn">
+                        <span class="material-symbols-rounded">refresh</span> Retry
+                    </button>
+                </div>
+
+                <!-- Loading Skeleton for Sidebar -->
+                <div class="sidebar-skeleton message-area" id="sidebar-skeleton">
+                    <div class="skeleton-weather-main">
+                        <div class="skeleton-block skeleton-icon-block"></div>
+                        <div class="skeleton-block skeleton-temp-block"></div>
+                        <div class="skeleton-block skeleton-condition-block"></div>
+                    </div>
+                    <div class="skeleton-block skeleton-divider-block"></div>
+                    <div class="skeleton-metrics-grid">
+                        <div class="skeleton-block skeleton-metric"></div>
+                        <div class="skeleton-block skeleton-metric"></div>
+                        <div class="skeleton-block skeleton-metric"></div>
+                        <div class="skeleton-block skeleton-metric"></div>
+                        <div class="skeleton-block skeleton-metric"></div>
+                        <div class="skeleton-block skeleton-metric"></div>
+                    </div>
                 </div>
 
                 <!-- Weather Data -->
@@ -210,6 +283,9 @@
                 <div class="top-nav">
                     <h2>Advanced Forecast</h2>
                     <div class="header-actions">
+                        <button class="settings-btn" id="open-compare-btn" title="Compare Cities">
+                            <span class="material-symbols-rounded">compare_arrows</span>
+                        </button>
                         <div class="unit-toggle">
                             <button id="unit-c" class="active">°C</button>
                             <button id="unit-f">°F</button>
@@ -225,6 +301,14 @@
 
                 <!-- Scrollable View for Right Panel -->
                 <div class="scrollable-advanced-view">
+
+                    <!-- Smart Weather Insights / Notifications -->
+                    <div class="insights-section mb-20" id="insights-section">
+                        <h3 class="section-title">Smart Weather Insights</h3>
+                        <div class="insights-grid" id="insights-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
                     
                     <!-- Sun Arc & Moon Phase Section -->
                     <div class="astro-section mb-20">
@@ -275,6 +359,36 @@
                                     <h4 id="moonrise-time" style="font-size: 13px; margin-top: 2px;">--</h4>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Timeline Playback -->
+                    <div class="timeline-section mb-20" id="timeline-section">
+                        <h3 class="section-title">Weather Timeline Playback</h3>
+                        <div class="timeline-card module-card">
+                            <div class="timeline-display" id="timeline-display">
+                                <div class="timeline-weather-icon">
+                                    <img src="assets/weather/clear.svg" alt="Timeline Weather" id="timeline-icon" class="timeline-main-icon">
+                                </div>
+                                <div class="timeline-info">
+                                    <h2 class="timeline-temp" id="timeline-temp">--°</h2>
+                                    <p class="timeline-condition" id="timeline-condition">--</p>
+                                    <div class="timeline-meta">
+                                        <span id="timeline-wind"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle;">air</span> -- km/h</span>
+                                        <span id="timeline-precip"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:middle;">water_drop</span> --%</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-time-badge" id="timeline-time-badge">Now</div>
+                            </div>
+                            <div class="timeline-slider-wrap">
+                                <input type="range" class="timeline-slider" id="timeline-slider" min="0" max="23" value="0" step="1">
+                                <div class="timeline-labels" id="timeline-labels">
+                                    <!-- Generated by JS -->
+                                </div>
+                            </div>
+                            <button class="timeline-play-btn" id="timeline-play-btn" title="Auto-play timeline">
+                                <span class="material-symbols-rounded" id="timeline-play-icon">play_arrow</span>
+                            </button>
                         </div>
                     </div>
 

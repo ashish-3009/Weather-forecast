@@ -551,6 +551,191 @@ body {
     transition: all 0.5s ease;
 }
 
+/* ============================================
+   LOADING SKELETON SHIMMER
+   ============================================ */
+@keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+.skeleton-block {
+    background: linear-gradient(90deg, rgba(128,128,128,0.08) 25%, rgba(128,128,128,0.18) 50%, rgba(128,128,128,0.08) 75%);
+    background-size: 800px 100%;
+    animation: shimmer 1.5s infinite linear;
+    border-radius: var(--radius-sm);
+}
+.sidebar-skeleton { display: none; flex-direction: column; align-items: center; gap: 18px; padding: 20px 0; }
+.sidebar-skeleton.active { display: flex; }
+.skeleton-weather-main { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+.skeleton-icon-block { width: 100px; height: 100px; border-radius: 50%; }
+.skeleton-temp-block { width: 140px; height: 50px; }
+.skeleton-condition-block { width: 100px; height: 18px; }
+.skeleton-divider-block { width: 100%; height: 1px; }
+.skeleton-metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.skeleton-metric { height: 56px; border-radius: var(--radius-sm); }
+
+/* Error Retry Button */
+.error-retry-btn {
+    margin-top: 16px; padding: 10px 24px; border: 1px solid var(--accent); border-radius: var(--radius-sm);
+    background: rgba(59,130,246,0.1); color: var(--accent); font-size: 14px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s;
+}
+.error-retry-btn:hover { background: rgba(59,130,246,0.25); transform: translateY(-2px); }
+.error-retry-btn span { font-size: 18px; }
+
+/* ============================================
+   SMART WEATHER INSIGHTS
+   ============================================ */
+.insights-grid { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+.insights-grid::-webkit-scrollbar { display: none; }
+.insight-card {
+    min-width: 220px; max-width: 300px; padding: 14px 18px; border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border); display: flex; align-items: flex-start; gap: 12px;
+    transition: all 0.3s; flex-shrink: 0; animation: slideUp 0.5s ease-out backwards;
+}
+.insight-card:nth-child(1) { animation-delay: 0.05s; }
+.insight-card:nth-child(2) { animation-delay: 0.15s; }
+.insight-card:nth-child(3) { animation-delay: 0.25s; }
+.insight-card:nth-child(4) { animation-delay: 0.35s; }
+.insight-card:hover { transform: translateY(-3px); }
+.insight-card.insight-warn { background: rgba(255,165,0,0.08); border-color: rgba(255,165,0,0.25); }
+.insight-card.insight-danger { background: rgba(255,77,77,0.08); border-color: rgba(255,77,77,0.25); }
+.insight-card.insight-info { background: rgba(116,185,255,0.08); border-color: rgba(116,185,255,0.25); }
+.insight-card.insight-good { background: rgba(0,184,148,0.08); border-color: rgba(0,184,148,0.25); }
+.insight-emoji { font-size: 28px; flex-shrink: 0; line-height: 1; }
+.insight-text h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+.insight-text p { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+/* ============================================
+   WEATHER TIMELINE PLAYBACK
+   ============================================ */
+.timeline-card { position: relative; overflow: hidden; }
+.timeline-display {
+    display: flex; align-items: center; gap: 20px; padding: 10px 0 20px; position: relative;
+}
+.timeline-main-icon { width: 80px; height: 80px; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3)); transition: all 0.4s ease; }
+.timeline-info { flex: 1; }
+.timeline-temp { font-size: 42px; font-weight: 300; letter-spacing: -2px; transition: all 0.3s; }
+.timeline-condition { font-size: 15px; color: var(--text-muted); text-transform: capitalize; margin-top: 2px; transition: all 0.3s; }
+.timeline-meta { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--text-muted); }
+.timeline-meta span { display: flex; align-items: center; gap: 4px; }
+.timeline-time-badge {
+    position: absolute; top: 10px; right: 0; background: var(--accent); color: #fff;
+    padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 600;
+    box-shadow: 0 4px 15px rgba(59,130,246,0.3); transition: all 0.3s;
+}
+.timeline-slider-wrap { position: relative; padding: 0 4px; }
+.timeline-slider {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+    background: rgba(128,128,128,0.2); border-radius: 6px; outline: none; cursor: pointer;
+    transition: background 0.3s;
+}
+.timeline-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 22px; height: 22px;
+    border-radius: 50%; background: var(--accent); cursor: pointer;
+    box-shadow: 0 0 12px rgba(59,130,246,0.4); border: 3px solid #fff; transition: all 0.2s;
+}
+.timeline-slider::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--accent); cursor: pointer;
+    box-shadow: 0 0 12px rgba(59,130,246,0.4); border: 3px solid #fff;
+}
+.timeline-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.timeline-labels {
+    display: flex; justify-content: space-between; padding: 8px 0 0; font-size: 10px;
+    color: var(--text-muted); user-select: none;
+}
+.timeline-play-btn {
+    position: absolute; top: 15px; right: 80px; width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(128,128,128,0.15); border: 1px solid var(--glass-border);
+    color: var(--text-main); cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+}
+.timeline-play-btn:hover { background: rgba(128,128,128,0.3); transform: scale(1.1); }
+.timeline-play-btn.playing { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ============================================
+   CITY COMPARISON MODAL
+   ============================================ */
+.comparison-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+    display: flex; justify-content: center; align-items: center; z-index: 1000;
+    opacity: 0; transition: opacity 0.3s ease;
+}
+.comparison-overlay.active { opacity: 1; display: flex !important; }
+.comparison-card {
+    background: var(--bg-color); border: 1px solid var(--glass-border); padding: 28px;
+    border-radius: var(--radius-md); width: 94%; max-width: 680px; max-height: 90vh; overflow-y: auto;
+    transform: scale(0.9); transition: 0.3s; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    scrollbar-width: thin; scrollbar-color: var(--glass-border) transparent;
+}
+.comparison-overlay.active .comparison-card { transform: scale(1); }
+.comparison-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.comparison-header h3 { font-size: 18px; font-weight: 600; display: flex; align-items: center; }
+.comparison-inputs { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.comparison-input-group { flex: 1; }
+.comparison-input-group label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; display: block; }
+.comparison-search-wrap { position: relative; }
+.comparison-city-input {
+    width: 100%; padding: 10px 14px; border-radius: var(--radius-sm);
+    background: rgba(128,128,128,0.1); border: 1px solid var(--glass-border);
+    color: var(--text-main); font-size: 14px; outline: none; font-family: 'Outfit', sans-serif;
+    transition: all 0.3s;
+}
+.comparison-city-input:focus { border-color: var(--accent); box-shadow: 0 0 12px rgba(59,130,246,0.2); }
+.comparison-vs-icon { font-size: 28px; color: var(--accent); margin-top: 18px; flex-shrink: 0; }
+.comparison-suggestions {
+    position: absolute; top: calc(100% + 4px); left: 0; width: 100%;
+    background: var(--bg-color); border: 1px solid var(--glass-border); border-radius: var(--radius-sm);
+    list-style: none; max-height: 180px; overflow-y: auto; z-index: 10;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4); display: none;
+}
+.comparison-suggestions.active { display: block; }
+.comparison-suggestions li {
+    padding: 10px 14px; cursor: pointer; font-size: 13px; border-bottom: 1px solid var(--glass-border);
+    transition: background 0.2s;
+}
+.comparison-suggestions li:hover { background: rgba(128,128,128,0.2); }
+.comparison-go-btn {
+    width: 100%; padding: 12px; border-radius: var(--radius-sm); border: none;
+    background: linear-gradient(135deg, var(--accent) 0%, #e056fd 100%); color: #fff;
+    font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; gap: 8px; transition: all 0.3s; font-family: 'Outfit', sans-serif;
+}
+.comparison-go-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59,130,246,0.3); }
+
+/* Comparison Skeleton */
+.comparison-skeleton { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.skeleton-row { display: flex; gap: 12px; }
+.w-full { width: 100%; height: 30px; }
+.w-half { width: 50%; height: 30px; }
+.h-lg { height: 120px; }
+
+/* Comparison Results */
+.comparison-results { margin-top: 24px; animation: fadeIn 0.5s ease; }
+.comparison-cities-header { display: flex; justify-content: space-around; gap: 16px; margin-bottom: 18px; }
+.comparison-city-card {
+    flex: 1; text-align: center; padding: 16px; border-radius: var(--radius-sm);
+    background: rgba(128,128,128,0.08); border: 1px solid var(--glass-border);
+}
+.comparison-city-card img { width: 48px; height: 48px; margin-bottom: 6px; }
+.comparison-city-card h4 { font-size: 24px; font-weight: 300; }
+.comparison-city-card p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.comparison-table-wrap { overflow-x: auto; margin-bottom: 20px; }
+.comparison-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+}
+.comparison-table th {
+    text-align: left; padding: 10px 14px; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--text-muted); border-bottom: 1px solid var(--glass-border);
+}
+.comparison-table td {
+    padding: 10px 14px; border-bottom: 1px solid rgba(128,128,128,0.08);
+}
+.comparison-table tr:hover td { background: rgba(128,128,128,0.06); }
+.comparison-table .td-better { color: #00b894; font-weight: 600; }
+.comparison-table .td-worse { color: #ff7675; font-weight: 600; }
+.comparison-chart-container { height: 200px; position: relative; }
+
 /* Responsive */
 
 /* Large desktops - sidebar narrower to give more room */
@@ -567,6 +752,8 @@ body {
     .metric-card { padding: 10px 12px; gap: 8px; }
     .metric-card h4 { font-size: 13px; }
     .metric-card span { font-size: 20px; }
+    .timeline-temp { font-size: 36px; }
+    .timeline-main-icon { width: 64px; height: 64px; }
 }
 
 /* Tablet / column layout breakpoint */
@@ -595,6 +782,9 @@ body {
     .main-icon { width: 130px; height: 130px; }
     .metrics-grid { grid-template-columns: 1fr 1fr 1fr; }
     .daily-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .comparison-inputs { flex-direction: column; }
+    .comparison-vs-icon { margin-top: 0; }
+    .insight-card { min-width: 180px; }
 }
 
 /* Small tablets */
@@ -606,6 +796,12 @@ body {
     .daily-grid { grid-template-columns: 1fr; }
     .chart-container { height: 160px; }
     .map-box { height: 200px; }
+    .timeline-display { flex-direction: column; text-align: center; gap: 10px; }
+    .timeline-time-badge { position: static; align-self: center; }
+    .timeline-play-btn { top: 10px; right: 10px; }
+    .timeline-temp { font-size: 36px; }
+    .timeline-main-icon { width: 60px; height: 60px; }
+    .comparison-chart-container { height: 160px; }
 }
 
 /* Mobile phones */
@@ -623,4 +819,7 @@ body {
     .map-box { height: 180px; }
     .search-wrapper { padding: 2px 4px; }
     .city-input { font-size: 14px; padding: 10px 0; }
+    .comparison-card { padding: 18px; }
+    .insight-card { min-width: 160px; padding: 10px 14px; }
+    .timeline-labels { font-size: 8px; }
 }

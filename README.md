@@ -1,67 +1,211 @@
-# Ultimate Weather Dashboard
+# ⛅ Ultimate Weather Dashboard
 
-## Overview
-The **Ultimate Weather Dashboard** is a feature-rich, dynamic, and beautifully designed web application that provides real-time, comprehensive weather data for any location. Built using modern web technologies, it features a stunning Glassmorphism UI, interactive charts, live radar maps, and precise astronomical data.
+<div align="center">
 
-## Key Features
+![Weather Dashboard](https://img.shields.io/badge/Weather-Dashboard-3b82f6?style=for-the-badge&logo=cloudfoundry&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)
+![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)
 
-### 🌟 Advanced UI & Design
-- **Interactive Glassmorphism Themes:** Choose between Classic Glass, Obsidian Dark, and Frosted Frost.
-- **Dynamic Backgrounds & Animations:** Animated background glows, interactive weather canvases (rain, snow effects), and falling leaves.
-- **Responsive Layout:** Optimized for both desktop and mobile viewing with a smooth user experience.
+**A stunning, feature-rich weather application with real-time forecasts, interactive timeline playback, city comparison, smart weather insights, and a beautiful glassmorphism UI.**
 
-### 🌤️ Comprehensive Weather Metrics
-- **Current Conditions:** Real-time temperature, weather condition icon, and text description.
-- **In-Depth Metrics Grid:** Humidity, Wind Speed & Direction (with a dynamic compass), Feels Like temperature, Air Pressure, Air Quality Index (AQI), UV Index, Visibility, and Dew Point.
-- **Smart AI Assistant:** Contextual suggestions and recommendations based on current weather analysis.
+### 🌐 [Live Demo →](https://weather-forecast-two-chi.vercel.app/)
 
-### 🔮 Forecasting
-- **Hourly Forecast:** A sleek sliding carousel showing today's expected weather hour by hour.
-- **7-Day Daily Forecast:** A grid displaying the upcoming week's weather trends.
+<!-- 👆 REPLACE the URL above with your actual deployed website link -->
 
-### 🌍 Location Management
-- **Smart Search & Autocomplete:** Effortlessly search for cities worldwide.
-- **Geolocation Support:** Use your device's GPS to find local weather instantly.
-- **Favorites & History:** Save your favorite locations and quickly access recent searches.
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Click_Here-00b894?style=for-the-badge&logoColor=white)](https://weather-forecast-two-chi.vercel.app/)
 
-### 🔭 Advanced Astronomical Data (Powered by SunCalc)
-- **Sunrise & Sunset:** Visual sun arc tracking, live countdowns, and exact times.
-- **Moon Phases:** Accurately calculates dynamic, localized moon phase, illumination percentage, next full moon date, and moonrise times using the SunCalc library based on precise latitude, longitude, and timezone data.
+[Features](#-key-features) · [Setup](#-setup--installation) · [Screenshots](#-screenshots)
 
-### 📊 Data Visualization & Maps
-- **Historical Comparison Chart:** Interactive Chart.js graph comparing today's temperature trends against yesterday's.
-- **Live Weather Radar:** Leaflet.js powered interactive map with togglable layers for Base Map, Temperature, and Terrain.
+</div>
 
-## Technologies Used
-- **Frontend Core:** HTML5, CSS3 (Vanilla), JavaScript (ES6+)
-- **Icons & Typography:** Google Fonts (Outfit) and Material Symbols Rounded
-- **Charting Library:** [Chart.js](https://www.chartjs.org/)
-- **Interactive Maps:** [Leaflet.js](https://leafletjs.com/)
-- **Astronomical Math:** [SunCalc](https://github.com/mourner/suncalc)
+---
 
-## Setup & Installation
+## 🚀 Key Features
 
-1. **Clone the repository** (or download the source files):
+### 🎨 Premium Glassmorphism UI
+- **Three Beautiful Themes:** Classic Glass, Obsidian Dark, and Frosted Frost
+- **Dynamic Animated Backgrounds:** Weather-responsive glowing orbs, canvas rain/snow particles, and wind-blown leaves
+- **Smooth Micro-Animations:** Staggered entrance animations, hover effects, gradient temperature text, floating weather icons
+- **Loading Skeletons:** Shimmer placeholder animations during data fetches for a polished UX
+
+### 🌡️ Comprehensive Real-Time Weather
+- Temperature, Feels Like, Humidity, Wind Speed & Direction (with animated compass)
+- Air Pressure, Air Quality Index (AQI), UV Index, Visibility, Dew Point
+- Dynamic weather-based accent colors that adapt to current conditions
+- Live clock synchronized to the searched location
+
+### 🎬 Weather Timeline Playback *(Interactive)*
+- **Drag a slider** to see how weather changes through the next 24 hours
+- Temperature, icon, condition, wind, and precipitation update in real-time
+- **Auto-play button** — watch the weather animate through the day automatically
+- Time badge shows the exact hour being previewed
+
+### 🏙️ City Comparison
+- **Compare two cities side-by-side** in a beautiful modal
+- Autocomplete city search for both inputs
+- Detailed comparison table: Temperature, Feels Like, Humidity, Wind, AQI, Condition
+- **Interactive Chart.js graph** comparing hourly temperature curves (blue vs orange)
+
+### 🧠 Smart Weather Insights
+- **Automatic intelligent alerts** generated from real weather data:
+  - 🔥 Heatwave warnings (current & tomorrow)
+  - ☔ Rain probability alerts (next 6 hours)
+  - 🥶 Freezing condition warnings
+  - 💦 Muggy weather alerts (humidity > 80%)
+  - 💨 Strong wind advisories
+  - 😷 Poor air quality warnings
+  - 🌙 Stargazing night detection
+  - ☀️ Perfect weather notifications
+  - 🕶️ UV exposure warnings
+
+### 🔮 Advanced Forecasting
+- **Hourly Forecast:** Scrollable carousel with precipitation probability badges
+- **7-Day Forecast:** Grid with visual temperature range bars (global gradient scale)
+- **Historical Comparison:** Today vs Yesterday temperature graph (Chart.js)
+
+### 🌍 Maps & Astronomy
+- **Live Weather Radar:** Leaflet.js interactive map with toggleable layers (Base, Temperature, Terrain)
+- **Sunrise & Sunset:** Visual sun arc with animated position tracking and countdown
+- **Moon Phase:** SunCalc-powered precise phase, illumination %, next full moon, and moonrise time
+
+### 🛡️ Error Handling & UX
+- Descriptive error messages (offline detection, API failures)
+- **Retry button** to re-attempt failed searches
+- Loading skeletons in sidebar and comparison modal
+- Toast notification system for all user actions
+
+### 🎵 Ambient Sound Engine
+- Web Audio API procedural sound generation
+- Weather-matched sounds: Rain, Storm, Wind, Nature
+- Floating toggle button with pulse animation
+
+### ⌨️ Productivity Features
+- `/` keyboard shortcut to focus search, `Esc` to dismiss
+- Share weather summary to clipboard
+- Favorites & Recent Searches with localStorage persistence
+- °C / °F unit toggle with full UI re-render
+
+---
+
+## 📸 Screenshots
+
+### Desktop View — Main Dashboard
+> Smart Weather Insights with heatwave alerts, sun/moon tracking, and the interactive Weather Timeline Playback slider.
+
+![Main Dashboard](assets/screenshots/dashboard-main.png)
+
+### Hourly & 7-Day Forecast
+> Scrollable hourly forecast carousel with temperature trends and a 7-day grid with visual temperature range bars.
+
+![Hourly and Daily Forecast](assets/screenshots/forecast-hourly.png)
+
+### City Comparison (Delhi vs London)
+> Side-by-side comparison table with Temperature, Humidity, Wind, AQI and an interactive hourly temperature chart.
+
+![City Comparison](assets/screenshots/city-comparison.png)
+
+### Mobile Responsive
+> Fully responsive layout that stacks beautifully on phones with all features accessible.
+
+<p align="center">
+  <img src="assets/screenshots/mobile-view.png" alt="Mobile View" width="300">
+</p>
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| **HTML5 / CSS3 / JS (ES6+)** | Core application structure, styling, and logic |
+| **[Chart.js](https://www.chartjs.org/)** | Interactive temperature comparison graphs |
+| **[Leaflet.js](https://leafletjs.com/)** | Live weather radar map with tile layers |
+| **[SunCalc](https://github.com/mourner/suncalc)** | Mathematical moon phase & sunrise calculations |
+| **[Open-Meteo API](https://open-meteo.com/)** | Free weather, AQI, and geocoding data |
+| **Google Fonts (Outfit)** | Modern typography |
+| **Material Symbols** | Beautiful rounded icon set |
+| **Web Audio API** | Procedural ambient weather sounds |
+
+---
+
+## 📦 Setup & Installation
+
+1. **Clone the repository:**
    ```bash
    git clone <repository-url>
-   ```
-2. **Open the project directory**:
-   ```bash
    cd weather
    ```
-3. **Run the Application**:
-   Since the project uses standard HTML, CSS, and JS, you can simply open the `index.html` file in your preferred web browser. No complex build step is needed.
-   Alternatively, you can run a local server (e.g., using VS Code Live Server or Python):
+
+2. **Open in browser:**
+   Simply open `index.html` in your browser — no build step required!
+   
+   Or use a local server:
    ```bash
+   # Python
    python -m http.server 8000
+   
+   # VS Code
+   # Use the "Live Server" extension
+   
+   # Node.js
+   npx serve .
    ```
-   Then visit `http://localhost:8000` in your browser.
 
-## Customization & Themes
-You can change the dashboard theme via the settings gear icon in the top right corner. The settings modal allows you to seamlessly switch between the light, dark, and glass themes.
+3. **Visit** `http://localhost:8000` and search for any city!
 
-## APIs Used
-*(Note: Please ensure your JavaScript file has the appropriate API keys configured if utilizing external weather APIs like OpenWeatherMap, WeatherAPI, etc., to fetch the live forecasting data).*
+> **Note:** No API keys are required. The app uses the free Open-Meteo API.
 
-## Contributing
-Feel free to fork this project, submit issues and pull requests, or use it as a starting point for your own weather application!
+---
+
+## 📁 Project Structure
+
+```
+weather/
+├── index.html          # Main HTML with all UI sections
+├── style.css           # Complete CSS (themes, animations, responsive)
+├── script.js           # Modular JavaScript (all features)
+├── README.md           # This file
+└── assets/
+    ├── weather/        # SVG weather icons (clear, rain, snow, etc.)
+    ├── message/        # UI state images (search, not-found)
+    ├── bg.jpg          # Background texture
+    └── back.jpg        # Alternate background
+```
+
+---
+
+## 🎨 Customization
+
+### Themes
+Click the **⚙️ Settings** gear icon → Choose between:
+- **Classic Glass** — Frosted glass with blue accents
+- **Obsidian Dark** — Pure black with purple accents
+- **Frosted Frost** — Light theme with clean aesthetics
+
+### Units
+Toggle between **°C** and **°F** — all values (temperature, wind speed, dew point) update instantly.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to:
+- 🐛 Report bugs
+- 💡 Suggest new features
+- 🔧 Submit pull requests
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+  <p>Built with ❤️ using pure HTML, CSS & JavaScript</p>
+  <p><strong>⭐ Star this repo if you found it useful!</strong></p>
+</div>
