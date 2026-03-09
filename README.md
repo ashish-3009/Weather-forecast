@@ -77,11 +77,6 @@
 - Loading skeletons in sidebar and comparison modal
 - Toast notification system for all user actions
 
-### 🎵 Ambient Sound Engine
-- Web Audio API procedural sound generation
-- Weather-matched sounds: Rain, Storm, Wind, Nature
-- Floating toggle button with pulse animation
-
 ### ⌨️ Productivity Features
 - `/` keyboard shortcut to focus search, `Esc` to dismiss
 - Share weather summary to clipboard
